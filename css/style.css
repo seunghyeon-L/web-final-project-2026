@@ -125,6 +125,24 @@ section {
   line-height: 1.4;
 }
 
+/* ===== 스크롤 장면 (섬 도착 · 걷기 · 봉그깅) =====
+   섹션을 화면 높이만큼 잡고, 영상이 비율을 지킨 채 칸을 꽉 채운다(object-fit: cover).
+   위쪽 64px 는 고정 헤더 자리라 비워 두고(padding-top), 영상은 헤더 아래 칸만 채운다 */
+.scene {
+  position: relative;
+  height: 100vh;
+  padding: 64px 0 0;
+  overflow: hidden;
+}
+
+/* 칸과 영상 비율이 조금 달라 넘치면 아래쪽(바다·풀밭)만 잘리게 위쪽에 맞춘다 */
+.scene video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
 /* ===== 푸터 ===== */
 .footer {
   padding: 40px 8%;

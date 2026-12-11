@@ -94,6 +94,37 @@ section {
   color: var(--orange);
 }
 
+/* ===== 히어로 · 시작하기: 두 칸으로 나란히 ===== */
+.hero,
+.start {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+.hero {
+  padding-top: 140px;
+}
+
+.hero-text,
+.section-copy {
+  flex: 1;
+}
+
+.big-num {
+  font-size: 120px;
+  font-weight: bold;
+  line-height: 1;
+  color: var(--orange);
+  text-shadow: 6px 6px 0 var(--line);
+}
+
+.hero-title {
+  flex: 1;
+  font-size: 44px;
+  line-height: 1.4;
+}
+
 /* ===== 푸터 ===== */
 .footer {
   padding: 40px 8%;

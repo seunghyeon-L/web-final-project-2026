@@ -101,6 +101,65 @@
         </div>
       </div>
     </section>
+
+    <!-- 5. 상점: 귤로 사는 꾸미기 아이템. 아이템을 누르면 고치가 착용하고, 설명 보기 버튼으로 설명 모달을 연다 -->
+    <section class="shop" id="shop">
+      <!-- 가게 틀: 양 끝의 나무 기둥 두 개와 그 위에 걸친 줄무늬 차양 (게임의 상점 버튼 그림처럼) -->
+      <div class="stall">
+        <div class="post post-left"></div>
+        <div class="post post-right"></div>
+        <div class="awning"></div>
+      </div>
+      <div class="shop-copy" data-aos="fade-up">
+        <p class="eyebrow">모은 귤로 · 상점</p>
+        <h2 class="section-title">귤로 꾸미는 고치</h2>
+        <p class="section-text">걷기와 봉그깅으로 모은 귤로 사는 꾸미기 아이템. 누르면 바로 착용, 다시 누르면 해제.</p>
+
+        <!-- 아이템 고르기: 가판 위에 아이템 버튼 다섯 개. 버튼(item-ribbon)과 고치 위 착용 그림(equip-ribbon)은 같은 이름으로 짝을 짓는다. 이름과 설명 글은 숨겨 두고 꺼내 쓴다 -->
+        <div class="item-list">
+          <button class="item-card item-ribbon" type="button">
+            <img src="assets/items/icon-ribbon.png" alt="분홍 리본">
+            <span class="item-name">분홍 리본</span>
+            <span class="item-detail">말랑말랑 분홍 리본이우다. 머리에 달면 귤새가 한층 더 사랑스러워져마씸.</span>
+          </button>
+          <button class="item-card item-sunglasses" type="button">
+            <img src="assets/items/icon-sunglasses.png" alt="멋쟁이 선글라스">
+            <span class="item-name">멋쟁이 선글라스</span>
+            <span class="item-detail">제주 햇살도 문제없는 까만 선글라스우다. 쓰는 순간 귤새가 섬에서 제일 멋쟁이가 돼마씸.</span>
+          </button>
+          <button class="item-card item-net" type="button">
+            <img src="assets/items/icon-net.png" alt="귤망 모자">
+            <span class="item-name">귤망 모자</span>
+            <span class="item-detail">귤을 담던 주황 귤망을 모자로 썼수다! 귤새가 진짜 귤처럼 보이는 제주 패션이우다.</span>
+          </button>
+          <button class="item-card item-nest" type="button">
+            <img src="assets/items/icon-nest.png" alt="포근 둥지">
+            <span class="item-name">포근 둥지</span>
+            <span class="item-detail">나뭇가지를 엮어 만든 포근한 둥지우다. 귤새가 쏙 들어가 쉬면 마음까지 따뜻해져마씸.</span>
+          </button>
+          <button class="item-card item-flower" type="button">
+            <img src="assets/items/icon-flower-tangerine.png" alt="귤꽃 장식">
+            <span class="item-name">귤꽃 장식</span>
+            <span class="item-detail">오월 귤밭에 피는 하얀 귤꽃이우다. 머리에 꽂으면 은은한 귤꽃 향이 나마씸.</span>
+          </button>
+        </div>
+
+        <div class="pick-info">
+          <p class="pick-name"><span class="pick-item">아이템을 눌러</span> <span class="pick-state">착용</span></p>
+          <button class="btn btn-beige pick-more" type="button">설명 보기</button>
+        </div>
+      </div>
+
+      <!-- 꾸미는 고치: 다 자란 귤새 그림 위에 착용 그림 다섯 장을 같은 크기로 겹쳐 두었다 -->
+      <div class="dress">
+        <img class="dress-bird" src="assets/char/adult.png" alt="다 자란 귤새 가치고치">
+        <img class="equip equip-ribbon" src="assets/items/wear-ribbon.png" alt="">
+        <img class="equip equip-sunglasses" src="assets/items/wear-sunglasses.png" alt="">
+        <img class="equip equip-net" src="assets/items/wear-net.png" alt="">
+        <img class="equip equip-nest" src="assets/items/wear-nest.png" alt="">
+        <img class="equip equip-flower" src="assets/items/wear-flower-tangerine.png" alt="">
+      </div>
+    </section>
   </main>
 
   <footer class="footer">

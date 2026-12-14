@@ -283,6 +283,154 @@ section {
   color: var(--orange);
 }
 
+/* ===== 5. 상점 ===== */
+/* 왼쪽에 글과 아이템 버튼, 오른쪽에 고치. 버튼을 누르면 고치가 그 아이템을 착용한다 */
+.shop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 40px 70px;
+  position: relative;
+  padding: 150px 6% 110px;
+  background: var(--beige);
+}
+
+/* 가게 틀: 섹션 가운데에 차양 그림과 같은 1128px 너비로 놓는다. 화면이 더 넓으면 양옆이 빈다 */
+.stall {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  width: 1128px;
+  max-width: 100%;
+  height: 100%;
+  margin: 0 auto;
+}
+
+/* 기둥: 6 x 24 도트 그림을 3배로 키워 섹션 맨 위에서 바닥까지 세로로 되풀이한다. 차양 끝에서 24px 안쪽에 선다 */
+.post {
+  position: absolute;
+  top: 0;
+  width: 18px;
+  height: 100%;
+  background: url("../assets/items/post.png") repeat-y;
+  background-size: 18px 72px;
+  image-rendering: pixelated;
+}
+
+.post-left {
+  left: 24px;
+}
+
+.post-right {
+  right: 24px;
+}
+
+/* 차양: 양 끝까지 마감된 한 장짜리 그림(376 x 22 도트)을 3배로. 기둥보다 뒤에 적어 기둥 윗부분을 덮는다 */
+.awning {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 66px;
+  background: url("../assets/items/awning-full.png") no-repeat center top;
+  background-size: 1128px 66px;
+  image-rendering: pixelated;
+}
+
+/* 가게 틀이 글과 버튼을 덮지 않도록, 글 묶음을 그 위에 올린다 */
+.shop-copy {
+  position: relative;
+  width: 440px;
+  max-width: 100%;
+}
+
+/* 가판: 버튼 줄 아래에 가판 그림(높이는 너비의 20.3%)을 깔고, 아래 여백을 17% 만 주어 버튼이 윗판에 올라앉게 한다 */
+.item-list {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+  padding-bottom: 17%;
+  background: url("../assets/items/counter.png") no-repeat center bottom;
+  background-size: 100% auto;
+  image-rendering: pixelated;
+}
+
+.item-card {
+  width: 78px;
+  height: 78px;
+  background: var(--card);
+  border: 3px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 5px 0 var(--line);
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.item-card:hover {
+  transform: translateY(-4px);
+}
+
+/* 착용한 아이템의 버튼: 눌린 모양으로 내려앉고 색이 바뀐다 */
+.item-card.picked {
+  background: var(--green);
+  box-shadow: 0 1px 0 var(--line);
+  transform: translateY(4px);
+}
+
+.item-card img {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto;
+  image-rendering: pixelated;
+}
+
+/* 이름과 설명 글은 버튼에서는 숨기고, 눌렀을 때와 모달을 열 때 꺼내 쓴다 */
+.item-name,
+.item-detail {
+  display: none;
+}
+
+/* 방금 누른 아이템 이름과 설명 보기 버튼 */
+.pick-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.pick-name {
+  font-size: 17px;
+}
+
+/* 고치: 도트 한 칸을 8px 로 키웠다. 착용 그림도 같은 자리에 같은 크기로 겹친다 */
+.dress {
+  position: relative;
+  flex-shrink: 0;
+  width: 256px;
+  height: 256px;
+}
+
+.dress img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 256px;
+  height: 256px;
+  image-rendering: pixelated;
+}
+
+/* 착용 전에는 숨겨 두고, .on 이 붙으면 바로 보인다 */
+.equip {
+  opacity: 0;
+}
+
+.equip.on {
+  opacity: 1;
+}
+
 /* ===== 푸터 ===== */
 .footer {
   padding: 40px 8%;

@@ -12,6 +12,7 @@ function scrollVideo(section, videos, seconds) {
 }
 
 scrollVideo(".arrive", ".arrive video", 8);
+scrollVideo(".walk", ".walk video", 8.2);
 
 // ---------- 스크롤 등장 효과 (AOS) ----------
 // data-aos 를 적은 요소가 화면에 들어올 때 떠오르게 한다.

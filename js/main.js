@@ -1,4 +1,4 @@
-// 메인 페이지: 스크롤 장면 영상(GSAP), 스크롤 등장 효과(AOS), 섬 확장 연출(GSAP), 상점 아이템 착용
+// 메인 페이지: 스크롤 장면 영상(GSAP), 스크롤 등장 효과(AOS), 섬 확장 연출(GSAP), 상점 아이템 착용과 설명 모달
 gsap.registerPlugin(ScrollTrigger);
 
 // ---------- 스크롤 장면 (섬 도착 · 걷기 · 봉그깅) ----------
@@ -37,6 +37,9 @@ expandTimeline.from(".zone-2", { scale: 0.7, opacity: 0, ease: "back.out(1.6)", 
 // ---------- 상점: 아이템 착용 ----------
 const pickItem = document.querySelector(".pick-item");
 const pickState = document.querySelector(".pick-state");
+const itemModal = document.querySelector(".item-modal");
+const modalTitle = document.querySelector(".modal-title");
+const modalText = document.querySelector(".modal-text");
 
 // 아이템 버튼(card) 하나와 고치 위에 겹쳐 둔 착용 그림(equip) 하나를 짝지어, 버튼을 누를 때마다 착용과 해제가 번갈아 바뀌게 한다
 function wearItem(card, equip) {
@@ -54,6 +57,10 @@ function wearItem(card, equip) {
     } else {
       pickState.textContent = "해제";
     }
+
+    // 설명 보기 버튼으로 열 모달에 방금 누른 아이템의 글을 옮겨 적어 둔다
+    modalTitle.textContent = itemName;
+    modalText.textContent = card.querySelector(".item-detail").textContent;
   });
 }
 
@@ -62,3 +69,12 @@ wearItem(document.querySelector(".item-sunglasses"), document.querySelector(".eq
 wearItem(document.querySelector(".item-net"), document.querySelector(".equip-net"));
 wearItem(document.querySelector(".item-nest"), document.querySelector(".equip-nest"));
 wearItem(document.querySelector(".item-flower"), document.querySelector(".equip-flower"));
+
+// ---------- 설명 모달 ----------
+document.querySelector(".pick-more").addEventListener("click", function () {
+  itemModal.classList.add("open");
+});
+
+document.querySelector(".modal-close").addEventListener("click", function () {
+  itemModal.classList.remove("open");
+});

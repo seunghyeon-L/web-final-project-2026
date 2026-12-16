@@ -1,4 +1,4 @@
-// 메인 페이지: 스크롤 장면 영상(GSAP), 스크롤 등장 효과(AOS), 섬 확장 연출(GSAP)
+// 메인 페이지: 스크롤 장면 영상(GSAP), 스크롤 등장 효과(AOS), 섬 확장 연출(GSAP), 상점 아이템 착용
 gsap.registerPlugin(ScrollTrigger);
 
 // ---------- 스크롤 장면 (섬 도착 · 걷기 · 봉그깅) ----------
@@ -33,3 +33,32 @@ expandTimeline.from(".zone-up", { opacity: 0, duration: 0.3 });
 expandTimeline.from(".up-fill", { scaleX: 0, ease: "steps(10)", duration: 0.8 });
 expandTimeline.from(".zone-arrow", { x: -16, opacity: 0, duration: 0.25 });
 expandTimeline.from(".zone-2", { scale: 0.7, opacity: 0, ease: "back.out(1.6)", duration: 0.5 });
+
+// ---------- 상점: 아이템 착용 ----------
+const pickItem = document.querySelector(".pick-item");
+const pickState = document.querySelector(".pick-state");
+
+// 아이템 버튼(card) 하나와 고치 위에 겹쳐 둔 착용 그림(equip) 하나를 짝지어, 버튼을 누를 때마다 착용과 해제가 번갈아 바뀌게 한다
+function wearItem(card, equip) {
+  card.addEventListener("click", function () {
+    equip.classList.toggle("on");
+    card.classList.toggle("picked");
+
+    // 버튼 안에 숨겨 둔 이름을 꺼내 "○○ 착용" 또는 "○○ 해제"로 적는다
+    const itemName = card.querySelector(".item-name").textContent;
+    pickItem.textContent = itemName;
+    if (card.classList.contains("picked")) {
+      pickState.textContent = "착용";
+      // 착용하는 순간 고치가 한 번 폴짝 뛴다
+      gsap.fromTo(".dress", { y: -18 }, { y: 0, ease: "bounce.out", duration: 0.4 });
+    } else {
+      pickState.textContent = "해제";
+    }
+  });
+}
+
+wearItem(document.querySelector(".item-ribbon"), document.querySelector(".equip-ribbon"));
+wearItem(document.querySelector(".item-sunglasses"), document.querySelector(".equip-sunglasses"));
+wearItem(document.querySelector(".item-net"), document.querySelector(".equip-net"));
+wearItem(document.querySelector(".item-nest"), document.querySelector(".equip-nest"));
+wearItem(document.querySelector(".item-flower"), document.querySelector(".equip-flower"));

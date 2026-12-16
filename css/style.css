@@ -11,6 +11,18 @@
   --sea: #32b5b3;
 }
 
+/* ===== 색상 변수: 밤 (body 에 dark 클래스가 붙으면 이 값으로 바뀐다) ===== */
+.dark {
+  --paper: #1a2233;
+  --card: #26314a;
+  --ink: #f3ecdf;
+  --sub: #b9c2d6;
+  --line: #0d121d;
+  --orange: #ffa25e;
+  --green: #4e9a45;
+  --beige: #3a4663;
+}
+
 /* ===== 공통 ===== */
 body {
   font-family: "Galmuri11", sans-serif;

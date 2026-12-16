@@ -106,6 +106,19 @@ section {
   color: var(--orange);
 }
 
+.header-btns {
+  display: flex;
+  gap: 10px;
+}
+
+.theme-btn,
+.menu-btn {
+  padding: 6px 12px;
+  background: var(--beige);
+  border: 3px solid var(--line);
+  border-radius: 8px;
+}
+
 /* ===== 히어로 · 시작하기: 두 칸으로 나란히 ===== */
 .hero,
 .start {

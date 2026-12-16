@@ -1,5 +1,5 @@
-// 문의하기 페이지: 입력 검사
-// 폼은 실제로 전송하지 않는다.
+// 문의하기 페이지: 입력 검사, 제출 성공 모달
+// 폼은 실제로 전송하지 않는다. 검사를 통과하면 성공 모달만 보여 준다.
 
 const nameField = document.querySelector('.field-name');
 const emailField = document.querySelector('.field-email');
@@ -12,6 +12,8 @@ const typeSelect = document.querySelector('#type');
 const messageInput = document.querySelector('#message');
 
 const submitBtn = document.querySelector('.submit-btn');
+const successModal = document.querySelector('.success-modal');
+const modalClose = document.querySelector('.modal-close');
 
 // 이메일 형식: "글자@글자.글자" 꼴인지 본다 (교안 안내대로 형식 검사 방법은 검색해 찾아 썼다)
 const emailRule = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -53,4 +55,17 @@ submitBtn.addEventListener('click', function () {
   } else {
     messageField.classList.remove('error');
   }
+
+  // 모두 통과하면 성공 모달을 열고 입력한 내용을 비운다
+  if (isValid) {
+    successModal.classList.add('open');
+    nameInput.value = '';
+    emailInput.value = '';
+    typeSelect.value = '';
+    messageInput.value = '';
+  }
+});
+
+modalClose.addEventListener('click', function () {
+  successModal.classList.remove('open');
 });

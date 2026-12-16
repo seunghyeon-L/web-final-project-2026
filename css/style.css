@@ -739,4 +739,149 @@ section {
   .menu-btn {
     display: block;
   }
+
+  section {
+    padding: 80px 6%;
+  }
+
+  /* 두 칸을 위아래 한 줄로 */
+  .hero,
+  .start,
+  .contact {
+    flex-direction: column;
+  }
+
+  /* 휴대폰에서 장면 위 글 상자는 화면 너비에 맞추고, 글을 줄여 걸음 표지판을 가리지 않게 한다 */
+  .scene-text {
+    top: 74px;
+    left: 5%;
+    width: 90%;
+    padding: 10px 14px;
+  }
+
+  .scene-text .section-title {
+    font-size: 19px;
+  }
+
+  .scene-text .section-text {
+    margin-top: 6px;
+    font-size: 12px;
+  }
+
+  .big-num {
+    font-size: 72px;
+  }
+
+  .hero-title {
+    font-size: 26px;
+  }
+
+  /* 섬 확장: 두 섬을 위아래로 쌓고 화살표를 아래로 돌린다 */
+  .expand {
+    padding: 80px 6% 70px;
+  }
+
+  .zone-list {
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    margin-top: 44px;
+  }
+
+  .zone {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  /* 위아래로 쌓으면 높이가 저절로 같아지지 않으므로 창 높이를 정해 준다 */
+  .zone-frame {
+    height: 210px;
+    padding: 0;
+  }
+
+  .zone-up {
+    width: 110px;
+    margin-bottom: 0;
+  }
+
+  .zone-arrow {
+    font-size: 28px;
+    transform: rotate(90deg);
+  }
+
+  /* 상점 · 시작하기 */
+  .shop {
+    padding: 96px 6% 70px;
+  }
+
+  /* 차양을 2배 크기(64 x 44px)로 줄인다 */
+  .awning {
+    height: 44px;
+    background-size: 64px 44px;
+  }
+
+  .post {
+    width: 12px;
+    background-size: 12px 48px;
+  }
+
+  .post-left {
+    left: 4px;
+  }
+
+  .post-right {
+    right: 4px;
+  }
+
+  .item-card {
+    width: 58px;
+    height: 58px;
+    border-radius: 12px;
+  }
+
+  .item-card img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .pick-name {
+    font-size: 15px;
+  }
+
+  .dress,
+  .dress img {
+    width: 192px;
+    height: 192px;
+  }
+
+  .screen-list img {
+    width: 30%;
+  }
+
+  .contact-bird {
+    display: none;
+  }
+
+  .contact-form {
+    width: 100%;
+  }
+}
+
+/* ===== 낮은 화면 (휴대폰을 가로로 눕혔을 때) =====
+   장면 칸이 낮아 글 상자가 그림을 가리므로, 설명 글은 숨기고 작은 이름표처럼 둔다 */
+@media (max-height: 500px) {
+  .scene-text {
+    top: 72px;
+    left: 3%;
+    width: 250px;
+    padding: 8px 12px;
+  }
+
+  .scene-text .section-title {
+    font-size: 18px;
+  }
+
+  .scene-text .section-text {
+    display: none;
+  }
 }

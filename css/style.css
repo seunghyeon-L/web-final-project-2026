@@ -119,6 +119,19 @@ section {
   border-radius: 8px;
 }
 
+/* 햄버거 버튼은 모바일에서만 보인다 */
+.menu-btn {
+  display: none;
+}
+
+.menu-btn span {
+  display: block;
+  width: 22px;
+  height: 3px;
+  margin: 4px 0;
+  background: var(--ink);
+}
+
 /* ===== 히어로 · 시작하기: 두 칸으로 나란히 ===== */
 .hero,
 .start {
@@ -593,4 +606,35 @@ section {
 
 .submit-btn {
   width: 100%;
+}
+
+/* ===== 모바일 (767px 이하) ===== */
+@media (max-width: 767px) {
+  .header {
+    padding: 0 16px;
+  }
+
+  /* 메뉴를 숨기고 햄버거 버튼을 보인다. 버튼을 누르면 menu 에 open 클래스가 붙어 펼쳐진다 */
+  .menu {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    display: none;
+    width: 100%;
+    background: var(--paper);
+    border-bottom: 3px solid var(--line);
+  }
+
+  .menu.open {
+    display: block;
+  }
+
+  .menu a {
+    display: block;
+    padding: 12px 20px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
 }

@@ -94,3 +94,141 @@ assets/
 - 장면 영상의 귤새 동작(비행, 걷기, 귤 맞기, 쓰레기 줍기, 셀카)과 귤나무, 귤: 게임의 도트 그림을 3D 로 옮겨 여러 각도에서 다시 도트로 렌더해 애니메이션으로 만든 뒤 영상으로 녹화
 - 걸음 표지판: 게임의 나무판 조각 그림을 이어 붙임
 - 구름, 쓰레기 도트, 그림자: 직접 제작
+
+# 코드 설명
+
+## 문항 1. 다크모드 토글 흐름 (이벤트 → 함수 → 클래스 변화)
+
+파일: `index.html`·`contact.html`의 헤더, `js/common.js`, `css/style.css`
+
+**① 이벤트 연결: 어떤 요소에 어떤 이벤트를 다는가**
+
+두 페이지의 헤더에 같은 버튼이 있습니다.
+
+```html
+<button class="theme-btn" type="button">밤 모드</button>
+```
+
+`js/common.js`는 `<script src="js/common.js" defer>`로 연결되어 HTML을 다 읽은 뒤 실행됩니다. 먼저 `querySelector`로 `body` 요소와 `.theme-btn` 버튼을 골라 상수에 담고, 버튼에 `click` 이벤트를 연결합니다.
+
+```js
+const body = document.querySelector('body');
+const themeBtn = document.querySelector('.theme-btn');
+
+themeBtn.addEventListener('click', function () { ... });
+```
+
+**② 이벤트가 실행하는 함수의 동작**
+
+버튼을 누를 때마다 `addEventListener`에 넘긴 이름 없는 함수(`function () { ... }`)가 실행됩니다. 이 함수는 두 가지 일을 순서대로 합니다.
+
+```js
+themeBtn.addEventListener('click', function () {
+  body.classList.toggle('dark');
+
+  if (body.classList.contains('dark')) {
+    themeBtn.textContent = '낮 모드';
+  } else {
+    themeBtn.textContent = '밤 모드';
+  }
+});
+```
+
+1. `body`의 `dark` 클래스를 붙이거나 뗍니다.
+2. `body.classList.contains('dark')`로 지금 밤인지 확인해, 버튼 글자(`textContent`)를 다음에 누르면 바뀔 상태로 적습니다. 밤이면 "낮 모드", 낮이면 "밤 모드"입니다.
+
+**③ JS에서 클래스를 추가·제거하는 방식**
+
+`classList.toggle('dark')`는 클래스가 없으면 붙이고(`<body class="dark">`), 있으면 뗍니다(`<body>`). 그래서 같은 버튼 하나로 낮과 밤을 오갑니다. JS는 색 값을 직접 바꾸지 않고 `body`의 클래스 하나만 바꿉니다. 새로고침하면 클래스가 없는 처음 상태(낮)로 돌아갑니다.
+
+**④ CSS에서 그 클래스로 색이 바뀌는 원리 (JS와 CSS의 연결)**
+
+`css/style.css`의 `:root`에 낮의 색을 변수로 적고, `.dark` 안에 같은 이름의 변수를 밤의 색으로 다시 적었습니다.
+
+```css
+:root {
+  --paper: #f3ecdf;
+  --card: #fffaf0;
+  --ink: #2b1d14;
+  ...
+}
+
+.dark {
+  --paper: #1a2233;
+  --card: #26314a;
+  --ink: #f3ecdf;
+  ...
+}
+
+body {
+  ...
+  color: var(--ink);
+  background: var(--paper);
+  ...
+}
+```
+
+낮과 밤에 달라져야 하는 색(바탕, 글자, 글 상자, 테두리, 버튼 등)은 모두 `var(--paper)`처럼 변수로 씁니다. `body`에 `dark` 클래스가 붙으면 `.dark` 규칙이 `body`에 적용되어 변수 값이 밤의 색으로 바뀌고, 변수는 자식 요소에게 물려지므로 페이지 안의 모든 `var(--...)`가 한꺼번에 밤의 색이 됩니다. 초록 버튼의 흰 글자처럼 낮과 밤에 같은 색은 변수 없이 적었습니다. 장면 영상과 게임 그림은 그림 자체의 색이라 변수가 닿지 않아, 밤에도 낮의 색 그대로 보입니다.
+
+두 페이지가 같은 `common.js`와 `style.css`를 쓰기 때문에 `contact.html`에서도 똑같이 동작합니다.
+
+## 문항 2. 반응형 영역: 섬 확장 섹션의 두 게임 화면 창
+
+데스크톱 화면을 기준으로 먼저 만들고, 화면이 좁아질 때 달라지는 부분만 `@media (max-width: 1439px)`(태블릿)와 `@media (max-width: 767px)`(모바일) 안에 적었습니다. 그중 섬 확장 섹션을 예로 설명합니다.
+
+**HTML 구조** (`index.html`)
+
+```html
+<section class="expand" id="expand">
+  <p class="eyebrow">…</p> <h2 class="section-title">…</h2> <p class="section-text">…</p>
+  <div class="zone-list">
+    <div class="zone zone-1">          <!-- 처음의 작은 섬 창 -->
+      <p class="zone-tag">처음</p>
+      <div class="zone-frame"><div class="isle isle-1"><img …><img class="isle-pet" …></div></div>
+      <strong>처음의 작은 섬</strong> <span>…</span>
+    </div>
+    <div class="zone-up">              <!-- 가운데: 경험치 게이지와 화살표 -->
+      <p class="up-label">경험치 가득!</p> <div class="up-bar">…</div> <p class="zone-arrow">▶</p>
+    </div>
+    <div class="zone zone-2"> … 넓어진 섬 창 … </div>
+  </div>
+</section>
+```
+
+**데스크톱 (기본)**: `.zone-list`가 `display: flex`라 창 두 개(`.zone`)와 가운데 게이지(`.zone-up`)가 가로로 나란히 놓입니다. 창은 `width: 42%; max-width: 520px`, 사이 간격은 `gap: 28px`입니다. 화살표 `▶`는 `font-size: 40px`로 오른쪽(처음 섬 → 넓어진 섬)을 가리킵니다.
+
+**태블릿 `@media (max-width: 1439px)`**: 배치는 그대로 두고 크기만 줄입니다.
+
+| 선택자 | 속성 | 기본 → 태블릿 | 화면 변화 |
+|---|---|---|---|
+| `.zone-list` | `gap` | 28px → 14px | 창 사이가 좁아져 창이 더 넓게 보인다 |
+| `.zone` | `font-size` | 15px → 13px | 창 아래 설명 글이 작아진다 |
+| `.zone strong` | `font-size` | 20px → 17px | 창 이름이 작아진다 |
+| `.zone-up` | `width` | 110px → 76px | 가운데 게이지가 좁아져 창 자리가 늘어난다 |
+| `.zone-arrow` | `font-size` | 40px → 30px | 화살표가 작아진다 |
+
+창 너비는 %로 잡혀 있어서(`width: 42%`) 화면이 좁아지면 저절로 같이 줄어듭니다.
+
+**모바일 `@media (max-width: 767px)`**: 가로 배치를 세로로 바꿉니다.
+
+767px 이하에서는 태블릿 규칙도 함께 적용되므로, 아래 표의 "전"은 태블릿 값입니다.
+
+| 선택자 | 속성 | 태블릿 → 모바일 | 화면 변화 |
+|---|---|---|---|
+| `.zone-list` | `flex-direction` | (기본 row) → `column` | 처음 섬 → 게이지 → 넓어진 섬 순서로 위에서 아래로 쌓인다 |
+| `.zone-list` | `align-items` | (기본 stretch) → `center` | 쌓인 창과 게이지가 가운데에 선다 |
+| `.zone-list` | `gap`, `margin-top` | 14px, 56px → 22px, 44px | 창과 게이지 사이 위아래 간격을 잡는다 |
+| `.zone` | `width`, `max-width` | 42%, 520px → 100%, 340px | 창이 화면 너비를 채우되 340px 보다 커지지 않는다 |
+| `.zone-frame` | `height`, `padding` | (자동), 6% 0 → 210px, 0 | 세로로 쌓으면 두 창의 높이가 저절로 같아지지 않으므로 같은 높이로 정한다 |
+| `.zone-up` | `width`, `margin-bottom` | 76px, 70px → 110px, 0 | 게이지가 두 창 사이 가운데에 놓인다 |
+| `.zone-arrow` | `font-size`, `transform` | 30px, 없음 → 28px, `rotate(90deg)` | `▶`가 90도 돌아 아래를 가리킨다 |
+
+결과적으로 넓은 화면에서는 "왼쪽 작은 섬 ▶ 오른쪽 넓은 섬"으로 비교하고, 휴대폰에서는 "위 작은 섬 ▼ 아래 넓은 섬"으로 위에서 아래로 읽게 됩니다.
+
+### 그 밖에 화면 크기에 따라 바뀌는 곳
+
+- **헤더**(767px 이하): 메뉴(`.menu`)를 `display: none`으로 숨기고 햄버거 버튼(`.menu-btn`)을 `display: block`으로 보입니다. 버튼을 누르면 `js/common.js`가 메뉴에 `open` 클래스를 붙이고, `.menu.open { display: block; }`이 메뉴를 헤더 아래에 세로로 펼칩니다.
+- **히어로·시작하기·문의하기**(767px 이하): `.hero`, `.start`, `.contact`의 `flex-direction`을 `column`으로 바꿔 좌우 두 칸을 위아래 한 줄로 쌓습니다.
+- **장면 영상**: 미디어 쿼리 대신 HTML의 `<source media="(max-aspect-ratio: 13/25)">`처럼 화면 비율 조건을 적어, 브라우저가 위에서부터 차례로 보고 처음 맞는 영상 하나를 고릅니다. 조건은 페이지를 열 때 한 번 보므로, 보는 중에 창 모양을 크게 바꾸면 새로고침해야 다시 고릅니다. 장면 위 글 상자(`.scene-text`)는 태블릿에서 `width: 36%`로 작아지고, 모바일에서 `width: 90%`로 화면 너비에 맞춥니다.
+- **상점**: 태블릿부터 가게 틀(`.stall`)을 화면 너비에 꽉 채우고 아이템 버튼을 70px로 줄입니다. 모바일에서는 차양 그림을 작게 줄입니다.
+- **낮은 화면** `@media (max-height: 500px)`: 휴대폰을 가로로 눕히면 장면 칸이 낮아 글 상자가 그림을 가리므로, 글 상자를 `width: 250px`로 줄이고 설명 글(`.section-text`)은 `display: none`으로 숨겨 작은 이름표처럼 둡니다.

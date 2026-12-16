@@ -431,6 +431,22 @@ section {
   opacity: 1;
 }
 
+/* ===== 시작하기 ===== */
+.start {
+  border-top: 3px solid var(--line);
+}
+
+.screen-list {
+  display: flex;
+  gap: 16px;
+}
+
+.screen-list img {
+  width: 160px;
+  border: 3px solid var(--line);
+  border-radius: 16px;
+}
+
 /* ===== 푸터 ===== */
 .footer {
   padding: 40px 8%;

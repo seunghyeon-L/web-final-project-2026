@@ -548,6 +548,24 @@ section {
   border-radius: 10px;
 }
 
+/* 오류 안내 글: 칸(.field)에 error 클래스가 붙으면 보인다 */
+.msg {
+  display: none;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #e5484d;
+}
+
+.field.error input,
+.field.error select,
+.field.error textarea {
+  border-color: #e5484d;
+}
+
+.field.error .msg {
+  display: block;
+}
+
 .submit-btn {
   width: 100%;
 }

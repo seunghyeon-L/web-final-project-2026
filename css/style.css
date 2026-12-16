@@ -503,3 +503,51 @@ section {
   margin-top: 12px;
   color: var(--sub);
 }
+
+/* ===== 문의하기 ===== */
+.contact {
+  display: flex;
+  align-items: flex-start;
+  gap: 60px;
+  min-height: 100vh;
+  padding-top: 140px;
+}
+
+.contact-bird {
+  width: 160px;
+  margin-top: 30px;
+  image-rendering: pixelated;
+}
+
+.contact-form {
+  flex: 1;
+  max-width: 480px;
+  padding: 30px;
+  background: var(--card);
+  border: 3px solid var(--line);
+  border-radius: 16px;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 3px solid var(--line);
+  border-radius: 10px;
+}
+
+.submit-btn {
+  width: 100%;
+}

@@ -47,16 +47,34 @@
       <h1 class="hero-title" data-aos="fade-up" data-aos-delay="300">가치고치에서는<br>실제 세상의 좋은 일로<br>눈에 보이게 달라지는<br>게임 속 내 세상</h1>
     </section>
 
-    <!-- 스크롤 장면: 섹션을 화면에 붙잡아 두고, 스크롤한 만큼 영상이 앞뒤로 재생된다 -->
+    <!-- 스크롤 장면 세 개: 섹션을 화면에 붙잡아 두고, 스크롤한 만큼 영상이 앞뒤로 재생된다.
+         영상은 화면 비율(가로 ÷ 세로)에 맞는 것 하나를 브라우저가 위에서부터 차례로 보고 고른다(source 의 media):
+         아주 넓은 화면(ultra) · 긴 휴대폰(tall) · 짧은 휴대폰(short) · 세로 태블릿(portrait) · 정사각형(square) · 4:3(mid) · 16:9(wide) -->
 
     <!-- 다마고치에서 귤새가 깨어나 섬에 도착한다 -->
     <section class="scene arrive">
-      <video src="assets/anim/arrive-wide.mp4" muted playsinline preload="auto" aria-label="다마고치 안의 알에서 귤새가 깨어나 하늘을 날아 섬에 내려앉는 장면"></video>
+      <video muted playsinline preload="auto" aria-label="다마고치 안의 알에서 귤새가 깨어나 하늘을 날아 섬에 내려앉는 장면">
+        <source src="assets/anim/arrive-ultra.mp4" media="(min-aspect-ratio: 2/1)">
+        <source src="assets/anim/arrive-tall.mp4" media="(max-aspect-ratio: 13/25)">
+        <source src="assets/anim/arrive-short.mp4" media="(max-aspect-ratio: 13/20)">
+        <source src="assets/anim/arrive-portrait.mp4" media="(max-aspect-ratio: 5/6)">
+        <source src="assets/anim/arrive-square.mp4" media="(max-aspect-ratio: 7/6)">
+        <source src="assets/anim/arrive-mid.mp4" media="(max-aspect-ratio: 3/2)">
+        <source src="assets/anim/arrive-wide.mp4">
+      </video>
     </section>
 
     <!-- 2. 걷기 -->
     <section class="scene walk" id="walk">
-      <video src="assets/anim/walk-wide.mp4" muted playsinline preload="auto" aria-label="귤새가 길을 걸으며 귤을 얻고 경험치로 자라는 장면"></video>
+      <video muted playsinline preload="auto" aria-label="귤새가 길을 걸으며 귤을 얻고 경험치로 자라는 장면">
+        <source src="assets/anim/walk-ultra.mp4" media="(min-aspect-ratio: 2/1)">
+        <source src="assets/anim/walk-tall.mp4" media="(max-aspect-ratio: 13/25)">
+        <source src="assets/anim/walk-short.mp4" media="(max-aspect-ratio: 13/20)">
+        <source src="assets/anim/walk-portrait.mp4" media="(max-aspect-ratio: 5/6)">
+        <source src="assets/anim/walk-square.mp4" media="(max-aspect-ratio: 7/6)">
+        <source src="assets/anim/walk-mid.mp4" media="(max-aspect-ratio: 3/2)">
+        <source src="assets/anim/walk-wide.mp4">
+      </video>
       <div class="scene-text">
         <p class="eyebrow">가치 실천 하나 · 걷기</p>
         <h2 class="section-title">걷는 만큼 자라는 고치</h2>
@@ -66,7 +84,15 @@
 
     <!-- 3. 봉그깅 -->
     <section class="scene bong" id="bong">
-      <video src="assets/anim/bong-wide.mp4" muted playsinline preload="auto" aria-label="귤새가 섬을 돌아다니며 쓰레기를 줍고 인증 셀카를 찍는 장면"></video>
+      <video muted playsinline preload="auto" aria-label="귤새가 섬을 돌아다니며 쓰레기를 줍고 인증 셀카를 찍는 장면">
+        <source src="assets/anim/bong-ultra.mp4" media="(min-aspect-ratio: 2/1)">
+        <source src="assets/anim/bong-tall.mp4" media="(max-aspect-ratio: 13/25)">
+        <source src="assets/anim/bong-short.mp4" media="(max-aspect-ratio: 13/20)">
+        <source src="assets/anim/bong-portrait.mp4" media="(max-aspect-ratio: 5/6)">
+        <source src="assets/anim/bong-square.mp4" media="(max-aspect-ratio: 7/6)">
+        <source src="assets/anim/bong-mid.mp4" media="(max-aspect-ratio: 3/2)">
+        <source src="assets/anim/bong-wide.mp4">
+      </video>
       <div class="scene-text">
         <p class="eyebrow">가치 실천 둘 · 봉그깅</p>
         <h2 class="section-title">줍는 만큼 쌓이는 보상</h2>

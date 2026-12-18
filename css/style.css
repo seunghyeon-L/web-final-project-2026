@@ -1,0 +1,888 @@
+/* ===== 색상 변수: 낮 ===== */
+:root {
+  --paper: #f3ecdf;
+  --card: #fffaf0;
+  --ink: #2b1d14;
+  --sub: #6b5a4c;
+  --line: #2b1d14;
+  --orange: #ff8a3d;
+  --green: #5bb04a;
+  --beige: #f6e3b8;
+  --sea: #32b5b3;
+}
+
+/* ===== 색상 변수: 밤 (body 에 dark 클래스가 붙으면 이 값으로 바뀐다) ===== */
+.dark {
+  --paper: #1a2233;
+  --card: #26314a;
+  --ink: #f3ecdf;
+  --sub: #b9c2d6;
+  --line: #0d121d;
+  --orange: #ffa25e;
+  --green: #4e9a45;
+  --beige: #3a4663;
+}
+
+/* ===== 공통 ===== */
+body {
+  font-family: "Galmuri11", sans-serif;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  word-break: keep-all;
+}
+
+section {
+  padding: 120px 8%;
+}
+
+.eyebrow {
+  font-size: 15px;
+  color: var(--green);
+}
+
+.section-title {
+  margin-top: 6px;
+  font-size: 36px;
+  line-height: 1.3;
+}
+
+.section-text {
+  margin-top: 14px;
+  color: var(--sub);
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  color: #ffffff;
+  background: var(--green);
+  border: 3px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 4px 0 var(--line);
+  transition: transform 0.1s;
+}
+
+.btn:hover {
+  transform: translateY(2px);
+}
+
+/* 글 묶음 아래에 오는 버튼은 위쪽을 띄운다 */
+.section-copy .btn {
+  margin-top: 24px;
+}
+
+.btn-beige {
+  color: var(--ink);
+  background: var(--beige);
+}
+
+/* ===== 헤더 ===== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 64px;
+  padding: 0 32px;
+  background: var(--paper);
+  border-bottom: 3px solid var(--line);
+}
+
+.logo img {
+  height: 30px;
+}
+
+.menu {
+  display: flex;
+  gap: 28px;
+}
+
+.menu a:hover {
+  color: var(--orange);
+}
+
+.header-btns {
+  display: flex;
+  gap: 10px;
+}
+
+.theme-btn,
+.menu-btn {
+  padding: 6px 12px;
+  background: var(--beige);
+  border: 3px solid var(--line);
+  border-radius: 8px;
+}
+
+/* 햄버거 버튼은 모바일에서만 보인다 */
+.menu-btn {
+  display: none;
+}
+
+.menu-btn span {
+  display: block;
+  width: 22px;
+  height: 3px;
+  margin: 4px 0;
+  background: var(--ink);
+}
+
+/* ===== 히어로 · 시작하기: 두 칸으로 나란히 ===== */
+.hero,
+.start {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+.hero {
+  padding-top: 140px;
+}
+
+.hero-text,
+.section-copy {
+  flex: 1;
+}
+
+.big-num {
+  font-size: 120px;
+  font-weight: bold;
+  line-height: 1;
+  color: var(--orange);
+  text-shadow: 6px 6px 0 var(--line);
+}
+
+.hero-title {
+  flex: 1;
+  font-size: 44px;
+  line-height: 1.4;
+}
+
+/* ===== 스크롤 장면 (섬 도착 · 걷기 · 봉그깅) =====
+   섹션을 화면 높이만큼 잡고, 영상이 비율을 지킨 채 칸을 꽉 채운다(object-fit: cover).
+   영상은 화면 비율에 가까운 것을 고르므로(HTML 의 source), 잘리는 가장자리가 거의 없다.
+   위쪽 64px 는 고정 헤더 자리라 비워 두고(padding-top), 영상은 헤더 아래 칸만 채운다 */
+.scene {
+  position: relative;
+  height: 100vh;
+  padding: 64px 0 0;
+  overflow: hidden;
+}
+
+/* 칸과 영상 비율이 조금 달라 넘치면 아래쪽(바다·풀밭)만 잘리게 위쪽에 맞춘다 */
+.scene video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* 영상 위에 얹는 글 상자. 밤 모드에서도 읽히게 카드 색 바탕을 깐다 */
+.scene-text {
+  position: absolute;
+  top: 100px;
+  left: 6%;
+  width: 460px;
+  padding: 20px 24px;
+  background: var(--card);
+  border: 3px solid var(--line);
+  border-radius: 14px;
+}
+
+/* ===== 4. 섬 확장: 같은 크기의 게임 화면 창 두 개에 처음의 섬과 넓어진 섬을 나란히 ===== */
+.expand {
+  padding: 120px 6% 110px;
+  text-align: center;
+  background: var(--paper);
+}
+
+/* 두 창의 높이가 같아지도록 늘인다(stretch). 작은 섬 쪽 창도 넓어진 섬 쪽 창만큼 커진다 */
+.zone-list {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 56px;
+}
+
+.zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 42%;
+  max-width: 520px;
+  font-size: 15px;
+}
+
+/* 게임 화면 창: 버튼과 같은 굵은 테두리 + 아래 그림자. 안은 바다 그림 */
+.zone-frame {
+  display: flex;
+  flex-grow: 1;
+  justify-content: center;
+  align-items: center;
+  padding: 6% 0;
+  margin-bottom: 20px;
+  background: var(--sea) url("../assets/hero/sea.png");
+  border: 3px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 6px 0 var(--line);
+}
+
+/* 섬 상자: 창 너비의 46% 와 92%. 원본이 320px 과 640px 이라 같은 배율이다 */
+.isle {
+  position: relative;
+}
+
+.isle-1 {
+  width: 46%;
+}
+
+.isle-2 {
+  width: 92%;
+}
+
+.isle img {
+  width: 100%;
+  image-rendering: pixelated;
+}
+
+/* 고치: 두 창에서 같은 크기(창 너비의 약 12%)로, 화산 오른쪽 풀밭에 선다 */
+.isle .isle-pet {
+  position: absolute;
+}
+
+.isle-1 .isle-pet {
+  top: 30%;
+  left: 57%;
+  width: 27%;
+}
+
+.isle-2 .isle-pet {
+  top: 42%;
+  left: 54%;
+  width: 13.5%;
+}
+
+/* 창 왼쪽 위에 걸친 이름표 */
+.zone-tag {
+  position: absolute;
+  top: -16px;
+  left: 18px;
+  padding: 2px 14px;
+  font-size: 14px;
+  background: var(--beige);
+  border: 3px solid var(--line);
+  border-radius: 8px;
+}
+
+.tag-after {
+  color: #ffffff;
+  background: var(--green);
+}
+
+.zone strong {
+  font-size: 20px;
+  color: var(--orange);
+}
+
+/* 가운데: 가득 찬 경험치 게이지와 화살표. 창 높이의 가운데쯤에 온다 */
+.zone-up {
+  align-self: center;
+  width: 110px;
+  margin-bottom: 70px;
+}
+
+.up-label {
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.up-bar {
+  height: 16px;
+  margin-top: 6px;
+  overflow: hidden;
+  background: var(--card);
+  border: 3px solid var(--line);
+}
+
+.up-fill {
+  height: 100%;
+  background: var(--orange);
+  transform-origin: left center;
+}
+
+.zone-arrow {
+  margin-top: 6px;
+  font-size: 40px;
+  line-height: 1.2;
+  color: var(--orange);
+}
+
+/* ===== 5. 상점 ===== */
+/* 왼쪽에 글과 아이템 버튼, 오른쪽에 고치. 버튼을 누르면 고치가 그 아이템을 착용한다 */
+.shop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 40px 70px;
+  position: relative;
+  padding: 150px 6% 110px;
+  background: var(--beige);
+}
+
+/* 가게 틀: 섹션 가운데에 차양 그림과 같은 1128px 너비로 놓는다. 화면이 더 넓으면 양옆이 빈다 */
+.stall {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  width: 1128px;
+  max-width: 100%;
+  height: 100%;
+  margin: 0 auto;
+}
+
+/* 기둥: 6 x 24 도트 그림을 3배로 키워 섹션 맨 위에서 바닥까지 세로로 되풀이한다. 차양 끝에서 24px 안쪽에 선다 */
+.post {
+  position: absolute;
+  top: 0;
+  width: 18px;
+  height: 100%;
+  background: url("../assets/items/post.png") repeat-y;
+  background-size: 18px 72px;
+  image-rendering: pixelated;
+}
+
+.post-left {
+  left: 24px;
+}
+
+.post-right {
+  right: 24px;
+}
+
+/* 차양: 양 끝까지 마감된 한 장짜리 그림(376 x 22 도트)을 3배로. 기둥보다 뒤에 적어 기둥 윗부분을 덮는다 */
+.awning {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 66px;
+  background: url("../assets/items/awning-full.png") no-repeat center top;
+  background-size: 1128px 66px;
+  image-rendering: pixelated;
+}
+
+/* 가게 틀이 글과 버튼을 덮지 않도록, 글 묶음을 그 위에 올린다 */
+.shop-copy {
+  position: relative;
+  width: 440px;
+  max-width: 100%;
+}
+
+/* 가판: 버튼 줄 아래에 가판 그림(높이는 너비의 20.3%)을 깔고, 아래 여백을 17% 만 주어 버튼이 윗판에 올라앉게 한다 */
+.item-list {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+  padding-bottom: 17%;
+  background: url("../assets/items/counter.png") no-repeat center bottom;
+  background-size: 100% auto;
+  image-rendering: pixelated;
+}
+
+.item-card {
+  width: 78px;
+  height: 78px;
+  background: var(--card);
+  border: 3px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 5px 0 var(--line);
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.item-card:hover {
+  transform: translateY(-4px);
+}
+
+/* 착용한 아이템의 버튼: 눌린 모양으로 내려앉고 색이 바뀐다 */
+.item-card.picked {
+  background: var(--green);
+  box-shadow: 0 1px 0 var(--line);
+  transform: translateY(4px);
+}
+
+.item-card img {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto;
+  image-rendering: pixelated;
+}
+
+/* 이름과 설명 글은 버튼에서는 숨기고, 눌렀을 때와 모달을 열 때 꺼내 쓴다 */
+.item-name,
+.item-detail {
+  display: none;
+}
+
+/* 방금 누른 아이템 이름과 설명 보기 버튼 */
+.pick-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.pick-name {
+  font-size: 17px;
+}
+
+/* 고치: 도트 한 칸을 8px 로 키웠다. 착용 그림도 같은 자리에 같은 크기로 겹친다 */
+.dress {
+  position: relative;
+  flex-shrink: 0;
+  width: 256px;
+  height: 256px;
+}
+
+.dress img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 256px;
+  height: 256px;
+  image-rendering: pixelated;
+}
+
+/* 착용 전에는 숨겨 두고, .on 이 붙으면 바로 보인다 */
+.equip {
+  opacity: 0;
+}
+
+.equip.on {
+  opacity: 1;
+}
+
+/* ===== 시작하기 ===== */
+.start {
+  border-top: 3px solid var(--line);
+}
+
+.screen-list {
+  display: flex;
+  gap: 16px;
+}
+
+.screen-list img {
+  width: 160px;
+  border: 3px solid var(--line);
+  border-radius: 16px;
+}
+
+/* ===== 푸터 ===== */
+.footer {
+  padding: 40px 8%;
+  font-size: 13px;
+  text-align: center;
+  color: var(--sub);
+  border-top: 3px solid var(--line);
+}
+
+.footer img {
+  height: 30px;
+  margin: 0 auto 10px;
+}
+
+/* ===== 모달: 평소에는 숨기고 open 클래스가 붙으면 보인다 ===== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  background: rgba(20, 14, 10, 0.6);
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-box {
+  width: 400px;
+  max-width: 88%;
+  padding: 30px;
+  text-align: center;
+  background: var(--card);
+  border: 3px solid var(--line);
+  border-radius: 16px;
+}
+
+.modal-box img {
+  width: 96px;
+  margin: 0 auto;
+  image-rendering: pixelated;
+}
+
+.modal-title {
+  font-size: 24px;
+}
+
+.modal-text {
+  margin-top: 12px;
+  color: var(--sub);
+}
+
+/* ===== 문의하기 ===== */
+.contact {
+  display: flex;
+  align-items: flex-start;
+  gap: 60px;
+  min-height: 100vh;
+  padding-top: 140px;
+}
+
+.contact-bird {
+  width: 160px;
+  margin-top: 30px;
+  image-rendering: pixelated;
+}
+
+.contact-form {
+  flex: 1;
+  max-width: 480px;
+  padding: 30px;
+  background: var(--card);
+  border: 3px solid var(--line);
+  border-radius: 16px;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 3px solid var(--line);
+  border-radius: 10px;
+}
+
+/* 오류 안내 글: 칸(.field)에 error 클래스가 붙으면 보인다 */
+.msg {
+  display: none;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #e5484d;
+}
+
+.field.error input,
+.field.error select,
+.field.error textarea {
+  border-color: #e5484d;
+}
+
+.field.error .msg {
+  display: block;
+}
+
+.submit-btn {
+  width: 100%;
+}
+
+/* ===== 태블릿 (1439px 이하) ===== */
+@media (max-width: 1439px) {
+  /* 장면 위 글 상자를 작게: 장면 칸이 낮아져도 걸음 표지판·섬을 가리지 않게 한다 */
+  .scene-text {
+    top: 80px;
+    width: 36%;
+    padding: 12px 16px;
+  }
+
+  .scene-text .section-title {
+    font-size: 22px;
+  }
+
+  .scene-text .section-text {
+    font-size: 13px;
+  }
+
+  section {
+    padding: 100px 5%;
+  }
+
+  .section-title {
+    font-size: 30px;
+  }
+
+  .big-num {
+    font-size: 90px;
+  }
+
+  /* 답 문장 칸을 숫자 칸보다 넓혀(1.5배) 한 줄이 중간에서 꺾이지 않게 한다 */
+  .hero-title {
+    flex: 1.5;
+    font-size: 32px;
+  }
+
+  .hero,
+  .start {
+    gap: 40px;
+  }
+
+  .screen-list img {
+    width: 120px;
+  }
+
+  /* 섬 확장: 창은 화면 너비에 맞춰 저절로 줄어든다. 가운데 게이지만 좁힌다 */
+  .zone-list {
+    gap: 14px;
+  }
+
+  .zone {
+    font-size: 13px;
+  }
+
+  .zone strong {
+    font-size: 17px;
+  }
+
+  .zone-up {
+    width: 76px;
+  }
+
+  .zone-arrow {
+    font-size: 30px;
+  }
+
+  .shop {
+    gap: 30px;
+    padding: 130px 5% 90px;
+  }
+
+  /* 가게 틀을 화면 너비에 꽉 채우고, 차양은 줄 두 개짜리 작은 그림을 가로로 되풀이한다 */
+  .stall {
+    width: 100%;
+  }
+
+  .awning {
+    background: url("../assets/items/awning.png") repeat-x center top;
+    background-size: 96px 66px;
+  }
+
+  .post-left {
+    left: 8px;
+  }
+
+  .post-right {
+    right: 8px;
+  }
+
+  .shop-copy {
+    width: 390px;
+  }
+
+  .item-list {
+    gap: 8px;
+  }
+
+  .item-card {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+/* ===== 모바일 (767px 이하) ===== */
+@media (max-width: 767px) {
+  .header {
+    padding: 0 16px;
+  }
+
+  /* 메뉴를 숨기고 햄버거 버튼을 보인다. 버튼을 누르면 menu 에 open 클래스가 붙어 펼쳐진다 */
+  .menu {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    display: none;
+    width: 100%;
+    background: var(--paper);
+    border-bottom: 3px solid var(--line);
+  }
+
+  .menu.open {
+    display: block;
+  }
+
+  .menu a {
+    display: block;
+    padding: 12px 20px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  section {
+    padding: 80px 6%;
+  }
+
+  /* 두 칸을 위아래 한 줄로 */
+  .hero,
+  .start,
+  .contact {
+    flex-direction: column;
+  }
+
+  /* 휴대폰에서 장면 위 글 상자는 화면 너비에 맞추고, 글을 줄여 걸음 표지판을 가리지 않게 한다 */
+  .scene-text {
+    top: 74px;
+    left: 5%;
+    width: 90%;
+    padding: 10px 14px;
+  }
+
+  .scene-text .section-title {
+    font-size: 19px;
+  }
+
+  .scene-text .section-text {
+    margin-top: 6px;
+    font-size: 12px;
+  }
+
+  .big-num {
+    font-size: 72px;
+  }
+
+  .hero-title {
+    font-size: 26px;
+  }
+
+  /* 섬 확장: 두 섬을 위아래로 쌓고 화살표를 아래로 돌린다 */
+  .expand {
+    padding: 80px 6% 70px;
+  }
+
+  .zone-list {
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    margin-top: 44px;
+  }
+
+  .zone {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  /* 위아래로 쌓으면 높이가 저절로 같아지지 않으므로 창 높이를 정해 준다 */
+  .zone-frame {
+    height: 210px;
+    padding: 0;
+  }
+
+  .zone-up {
+    width: 110px;
+    margin-bottom: 0;
+  }
+
+  .zone-arrow {
+    font-size: 28px;
+    transform: rotate(90deg);
+  }
+
+  /* 상점 · 시작하기 */
+  .shop {
+    padding: 96px 6% 70px;
+  }
+
+  /* 차양을 2배 크기(64 x 44px)로 줄인다 */
+  .awning {
+    height: 44px;
+    background-size: 64px 44px;
+  }
+
+  .post {
+    width: 12px;
+    background-size: 12px 48px;
+  }
+
+  .post-left {
+    left: 4px;
+  }
+
+  .post-right {
+    right: 4px;
+  }
+
+  .item-card {
+    width: 58px;
+    height: 58px;
+    border-radius: 12px;
+  }
+
+  .item-card img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .pick-name {
+    font-size: 15px;
+  }
+
+  .dress,
+  .dress img {
+    width: 192px;
+    height: 192px;
+  }
+
+  .screen-list img {
+    width: 30%;
+  }
+
+  .contact-bird {
+    display: none;
+  }
+
+  .contact-form {
+    width: 100%;
+  }
+}
+
+/* ===== 낮은 화면 (휴대폰을 가로로 눕혔을 때) =====
+   장면 칸이 낮아 글 상자가 그림을 가리므로, 설명 글은 숨기고 작은 이름표처럼 둔다 */
+@media (max-height: 500px) {
+  .scene-text {
+    top: 72px;
+    left: 3%;
+    width: 250px;
+    padding: 8px 12px;
+  }
+
+  .scene-text .section-title {
+    font-size: 18px;
+  }
+
+  .scene-text .section-text {
+    display: none;
+  }
+}

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="이미 하고 있는 좋은 행동으로 키우는 나만의 제주 섬. 걷기와 봉그깅으로 귤새와 섬을 키우는 게임 가치고치 소개.">
+  <title>가치고치 | 좋은 행동으로 키우는 나만의 제주 섬</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="index.html"><img src="assets/logo.png" alt="가치고치"></a>
+    <nav class="menu">
+      <a href="index.html#walk">걷기</a>
+      <a href="index.html#bong">봉그깅</a>
+      <a href="index.html#expand">섬 확장</a>
+      <a href="index.html#shop">상점</a>
+      <a href="contact.html">문의하기</a>
+    </nav>
+    <div class="header-btns">
+      <button class="theme-btn" type="button">밤 모드</button>
+      <button class="menu-btn" type="button" aria-label="메뉴 열기">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 히어로: 왼쪽은 만든 이유(81%), 오른쪽은 가치고치의 답 -->
+    <section class="hero">
+      <div class="hero-text" data-aos="fade-up">
+        <p class="eyebrow">가치고치를 만든 이유</p>
+        <p class="big-num">81%</p>
+        <p class="section-text">환경·봉사 활동을 해본 사람 10명 중 8명, 지금은 멈춘 실천.<br>"할 땐 뿌듯한데, 실제로 뭐가 달라졌는지는 모르겠어요"</p>
+      </div>
+      <h1 class="hero-title" data-aos="fade-up" data-aos-delay="300">가치고치에서는<br>실제 세상의 좋은 일로<br>눈에 보이게 달라지는<br>게임 속 내 세상</h1>
+    </section>
+
+    <!-- 스크롤 장면 세 개: 섹션을 화면에 붙잡아 두고, 스크롤한 만큼 영상이 앞뒤로 재생된다.
+         영상은 화면 비율(가로 ÷ 세로)에 맞는 것 하나를 브라우저가 위에서부터 차례로 보고 고른다(source 의 media):
+         아주 넓은 화면(ultra) · 긴 휴대폰(tall) · 짧은 휴대폰(short) · 세로 태블릿(portrait) · 정사각형(square) · 4:3(mid) · 16:9(wide) -->
+
+    <!-- 다마고치에서 귤새가 깨어나 섬에 도착한다 -->
+    <section class="scene arrive">
+      <video muted playsinline preload="auto" aria-label="다마고치 안의 알에서 귤새가 깨어나 하늘을 날아 섬에 내려앉는 장면">
+        <source src="assets/anim/arrive-ultra.mp4" media="(min-aspect-ratio: 2/1)">
+        <source src="assets/anim/arrive-tall.mp4" media="(max-aspect-ratio: 13/25)">
+        <source src="assets/anim/arrive-short.mp4" media="(max-aspect-ratio: 13/20)">
+        <source src="assets/anim/arrive-portrait.mp4" media="(max-aspect-ratio: 5/6)">
+        <source src="assets/anim/arrive-square.mp4" media="(max-aspect-ratio: 7/6)">
+        <source src="assets/anim/arrive-mid.mp4" media="(max-aspect-ratio: 3/2)">
+        <source src="assets/anim/arrive-wide.mp4">
+      </video>
+    </section>
+
+    <!-- 2. 걷기 -->
+    <section class="scene walk" id="walk">
+      <video muted playsinline preload="auto" aria-label="귤새가 길을 걸으며 귤을 얻고 경험치로 자라는 장면">
+        <source src="assets/anim/walk-ultra.mp4" media="(min-aspect-ratio: 2/1)">
+        <source src="assets/anim/walk-tall.mp4" media="(max-aspect-ratio: 13/25)">
+        <source src="assets/anim/walk-short.mp4" media="(max-aspect-ratio: 13/20)">
+        <source src="assets/anim/walk-portrait.mp4" media="(max-aspect-ratio: 5/6)">
+        <source src="assets/anim/walk-square.mp4" media="(max-aspect-ratio: 7/6)">
+        <source src="assets/anim/walk-mid.mp4" media="(max-aspect-ratio: 3/2)">
+        <source src="assets/anim/walk-wide.mp4">
+      </video>
+      <div class="scene-text">
+        <p class="eyebrow">가치 실천 하나 · 걷기</p>
+        <h2 class="section-title">걷는 만큼 자라는 고치</h2>
+        <p class="section-text">실제 건강 데이터를 연결해, 실제로 걸은 걸음 수만큼 받는 귤과 경험치. 쌓인 경험치만큼 한 단계씩 성장.</p>
+      </div>
+    </section>
+
+    <!-- 3. 봉그깅 -->
+    <section class="scene bong" id="bong">
+      <video muted playsinline preload="auto" aria-label="귤새가 섬을 돌아다니며 쓰레기를 줍고 인증 셀카를 찍는 장면">
+        <source src="assets/anim/bong-ultra.mp4" media="(min-aspect-ratio: 2/1)">
+        <source src="assets/anim/bong-tall.mp4" media="(max-aspect-ratio: 13/25)">
+        <source src="assets/anim/bong-short.mp4" media="(max-aspect-ratio: 13/20)">
+        <source src="assets/anim/bong-portrait.mp4" media="(max-aspect-ratio: 5/6)">
+        <source src="assets/anim/bong-square.mp4" media="(max-aspect-ratio: 7/6)">
+        <source src="assets/anim/bong-mid.mp4" media="(max-aspect-ratio: 3/2)">
+        <source src="assets/anim/bong-wide.mp4">
+      </video>
+      <div class="scene-text">
+        <p class="eyebrow">가치 실천 둘 · 봉그깅</p>
+        <h2 class="section-title">줍는 만큼 쌓이는 보상</h2>
+        <p class="section-text">봉그깅은 줍기를 뜻하는 제주말. 주운 쓰레기를 사진으로 인증하면 귤과 경험치.</p>
+      </div>
+    </section>
+
+    <!-- 4. 섬 확장: 같은 크기의 게임 화면 두 개에 처음의 섬과 넓어진 섬을 담아 비교한다. 가운데는 경험치 게이지 -->
+    <section class="expand" id="expand">
+      <p class="eyebrow">자라난 만큼 · 섬 확장</p>
+      <h2 class="section-title">성장만큼 넓어지는 섬</h2>
+      <p class="section-text">경험치가 차면 깨어나는 화산, 화산재가 걷힌 자리에 생기는 새 땅.</p>
+      <div class="zone-list">
+        <div class="zone zone-1">
+          <p class="zone-tag">처음</p>
+          <!-- 게임 화면 창: 바다 위에 섬, 그 위에 고치. 고치는 섬 그림 위의 % 자리에 놓는다 -->
+          <div class="zone-frame">
+            <div class="isle isle-1">
+              <img src="assets/island/stage1.png" alt="화산만 있는 처음의 작은 섬">
+              <img class="isle-pet" src="assets/char/adult.png" alt="">
+            </div>
+          </div>
+          <strong>처음의 작은 섬</strong>
+          <span>화산 하나뿐인 가치고치의 섬</span>
+        </div>
+        <div class="zone-up">
+          <p class="up-label">경험치 가득!</p>
+          <div class="up-bar"><div class="up-fill"></div></div>
+          <p class="zone-arrow">▶</p>
+        </div>
+        <div class="zone zone-2">
+          <p class="zone-tag tag-after">섬 확장</p>
+          <div class="zone-frame">
+            <div class="isle isle-2">
+              <img src="assets/island/stage3.png" alt="해안과 숲이 생겨 넓어진 섬">
+              <img class="isle-pet" src="assets/char/adult.png" alt="">
+            </div>
+          </div>
+          <strong>넓어진 섬</strong>
+          <span>화산재가 걷힌 자리에 생긴 해안과 숲</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 상점: 귤로 사는 꾸미기 아이템. 아이템을 누르면 고치가 착용하고, 설명 보기 버튼으로 설명 모달을 연다 -->
+    <section class="shop" id="shop">
+      <!-- 가게 틀: 양 끝의 나무 기둥 두 개와 그 위에 걸친 줄무늬 차양 (게임의 상점 버튼 그림처럼) -->
+      <div class="stall">
+        <div class="post post-left"></div>
+        <div class="post post-right"></div>
+        <div class="awning"></div>
+      </div>
+      <div class="shop-copy" data-aos="fade-up">
+        <p class="eyebrow">모은 귤로 · 상점</p>
+        <h2 class="section-title">귤로 꾸미는 고치</h2>
+        <p class="section-text">걷기와 봉그깅으로 모은 귤로 사는 꾸미기 아이템. 누르면 바로 착용, 다시 누르면 해제.</p>
+
+        <!-- 아이템 고르기: 가판 위에 아이템 버튼 다섯 개. 버튼(item-ribbon)과 고치 위 착용 그림(equip-ribbon)은 같은 이름으로 짝을 짓는다. 이름과 설명 글은 숨겨 두고 꺼내 쓴다 -->
+        <div class="item-list">
+          <button class="item-card item-ribbon" type="button">
+            <img src="assets/items/icon-ribbon.png" alt="분홍 리본">
+            <span class="item-name">분홍 리본</span>
+            <span class="item-detail">말랑말랑 분홍 리본이우다. 머리에 달면 귤새가 한층 더 사랑스러워져마씸.</span>
+          </button>
+          <button class="item-card item-sunglasses" type="button">
+            <img src="assets/items/icon-sunglasses.png" alt="멋쟁이 선글라스">
+            <span class="item-name">멋쟁이 선글라스</span>
+            <span class="item-detail">제주 햇살도 문제없는 까만 선글라스우다. 쓰는 순간 귤새가 섬에서 제일 멋쟁이가 돼마씸.</span>
+          </button>
+          <button class="item-card item-net" type="button">
+            <img src="assets/items/icon-net.png" alt="귤망 모자">
+            <span class="item-name">귤망 모자</span>
+            <span class="item-detail">귤을 담던 주황 귤망을 모자로 썼수다! 귤새가 진짜 귤처럼 보이는 제주 패션이우다.</span>
+          </button>
+          <button class="item-card item-nest" type="button">
+            <img src="assets/items/icon-nest.png" alt="포근 둥지">
+            <span class="item-name">포근 둥지</span>
+            <span class="item-detail">나뭇가지를 엮어 만든 포근한 둥지우다. 귤새가 쏙 들어가 쉬면 마음까지 따뜻해져마씸.</span>
+          </button>
+          <button class="item-card item-flower" type="button">
+            <img src="assets/items/icon-flower-tangerine.png" alt="귤꽃 장식">
+            <span class="item-name">귤꽃 장식</span>
+            <span class="item-detail">오월 귤밭에 피는 하얀 귤꽃이우다. 머리에 꽂으면 은은한 귤꽃 향이 나마씸.</span>
+          </button>
+        </div>
+
+        <div class="pick-info">
+          <p class="pick-name"><span class="pick-item">아이템을 눌러</span> <span class="pick-state">착용</span></p>
+          <button class="btn btn-beige pick-more" type="button">설명 보기</button>
+        </div>
+      </div>
+
+      <!-- 꾸미는 고치: 다 자란 귤새 그림 위에 착용 그림 다섯 장을 같은 크기로 겹쳐 두었다 -->
+      <div class="dress">
+        <img class="dress-bird" src="assets/char/adult.png" alt="다 자란 귤새 가치고치">
+        <img class="equip equip-ribbon" src="assets/items/wear-ribbon.png" alt="">
+        <img class="equip equip-sunglasses" src="assets/items/wear-sunglasses.png" alt="">
+        <img class="equip equip-net" src="assets/items/wear-net.png" alt="">
+        <img class="equip equip-nest" src="assets/items/wear-nest.png" alt="">
+        <img class="equip equip-flower" src="assets/items/wear-flower-tangerine.png" alt="">
+      </div>
+    </section>
+
+    <!-- 6. 시작하기 -->
+    <section class="start">
+      <div class="section-copy" data-aos="fade-up">
+        <p class="eyebrow">이제 당신 차례</p>
+        <h2 class="section-title">나만의 제주 섬을 키우는 첫걸음</h2>
+        <p class="section-text">오늘의 걸음과 주운 쓰레기 하나로 달라지는 고치의 섬.</p>
+        <a class="btn" href="contact.html">문의하기</a>
+      </div>
+      <div class="screen-list" data-aos="fade-up">
+        <img src="assets/screens/walk.webp" alt="걷기 보상을 받는 게임 화면">
+        <img src="assets/screens/shop.webp" alt="리본과 선글라스를 쓴 귤새가 보이는 상점 화면">
+        <img src="assets/screens/collection.webp" alt="만난 귤새가 기록된 도감 화면">
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/logo.png" alt="가치고치">
+    <p>게임 가치고치 소개 페이지 · 문의 폼은 실제 전송 없음 · © 2026 가치고치</p>
+  </footer>
+
+  <!-- 아이템 설명 모달 -->
+  <div class="modal item-modal">
+    <div class="modal-box">
+      <p class="eyebrow">꾸미기 아이템</p>
+      <h2 class="modal-title">아이템 이름</h2>
+      <p class="modal-text">아이템을 먼저 누르면 여기에 설명 표시</p>
+      <button class="btn modal-close" type="button">닫기</button>
+    </div>
+  </div>
+</body>
+</html>
